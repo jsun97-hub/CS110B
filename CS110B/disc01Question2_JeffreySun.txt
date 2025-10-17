@@ -1,0 +1,48 @@
+// 01 - Graded Discussion Question 1- C++ input/output and decisions
+// This program should do the following: 
+// (1) Output a statement to ask the user to input the score for the home team today, and store the user's response in a variable homeScore of type int
+// (2) Output a statement to ask the user to input the score for the visitor team today, and store the user's response in a variable visitorScore of type int
+// (3) Display the scores, and tell the user who won the game
+// (4) Also, tell the user if any of the following happened:
+//    - One of the teams had a low score (<3)
+//    - Both of the teams had a low score
+//    - Use a const int for a low score instead of the magic number of 3
+// Jeffrey Sun, CS 110B
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int homeScore;
+    cout << "Score for the home team today: ";
+    cin >> homeScore;
+
+    int visitorScore;
+    cout << "Score for the visitor team today: ";
+    cin >> visitorScore;
+
+    if (homeScore > visitorScore)
+        cout << "The score is " << homeScore << "-" << visitorScore << " in favor of the home team! \n";
+    else if (homeScore < visitorScore)
+        cout << "The score is " << homeScore << "-" << visitorScore << " in favor of the vistor team! \n";
+    else
+         cout << "The score is " << homeScore << "-" << visitorScore << ", a tie game! \n";
+
+    int lowScore = 3;
+    if ((homeScore < lowScore) && (visitorScore < lowScore))
+        cout << "Both of the teams had a low score.";  
+  
+    else if ((homeScore < lowScore) || (visitorScore < lowScore))
+        cout << "One of the teams had a low score.";
+
+
+    return 0;
+}
+
+/* Sample output
+Score for the home team today: 1
+Score for the visitor team today: 0
+The score is 1-0 in favor of the home team!
+Both of the teams had a low score.[jsun97@hills ~]$
+*/

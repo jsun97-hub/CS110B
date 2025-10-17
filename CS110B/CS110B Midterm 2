@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+/* int *summer(int a[], int size)
+{
+    int *newArray = new int[size + 1];
+    int sum = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        sum += a[i];
+        *(newArray + i + 1) = a[i];
+    }
+    *newArray = sum;
+    return newArray;
+}
+
+int main() {
+    // Test input
+    int arr[] = {2, 7, 4};
+    int size = 3;
+
+    // Call the summer function
+    int* result = summer(arr, size);
+
+    // Output the result
+    for (int i = 0; i < size + 1; i++) {
+        cout << result[i] << " ";
+    }
+    cout << endl;
+
+    // Free the dynamically allocated memory
+    delete[] result;
+
+    return 0;
+}
+*/
+
+bool ee(char *str)
+{
+    int length = strlen(str);
+    for (int i = 0; i < length - 1; i++)
+    {
+        if (*(str + i) == 'e' && *(str + i + 1) == 'e')
+        {
+            return true;
+        }
+    }
+    return false;
+}

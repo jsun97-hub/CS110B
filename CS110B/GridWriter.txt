@@ -1,0 +1,67 @@
+Assignment 14 - Grid Writer
+CS 110B Jeffrey Sun
+***********************************************************************************************************************************************************************************************
+
+1.  The two argument constructor of the Shape class contains this code:
+
+    this->x = x;
+    this->y = y;
+Why is it necessary to put  “this->” in front of x and y?  If you are not sure then remove these lines and see if it changes the output, which may provide you a hint why it is necessary.  
+Note: the answer to this question is not what happens if you remove "this->" but why do you need it.
+
+Answer #1:
+It is necessary to add "this->" in front of x and y so that the compiler knows that we are specifically referring to the "x" and "y" protected member variables in the "Shape.h" header file, 
+not the constructor parameters "x" and "y", and ensures that the values passed through the constructor parameters are recorded to the corresponding member variables.
+
+***********************************************************************************************************************************************************************************************
+
+2.  In the containsPoint member function of Circle, why are this->x and this->y in scope, even though they are not defined as member variables in Circle.h?
+
+Answer #2:
+In the containsPoint member function of Circle.cpp, this->x and this->y are in scope even though they're not defined in Circle.h because Circle.h is a derived class. Circle.h inherits 
+member variables x and y from Shape.h, therefore x and y are actually instantiated in the Circle class.
+
+***********************************************************************************************************************************************************************************************
+
+3. What is the purpose of the keyword “virtual” in front of Shape::containsPoint and Shape::getArea?  What is the purpose of the “ = 0”?
+
+Answer #3:
+The keyword "virtual" allows a member function to be dynamically bound to function calls, therefore allowing the compiler to determine which function (base or derived/overidden) to call at 
+runtime based on the type of the object responsible for the call. For example, in the case of Shape::containsPoint or Shape::getArea, if one has a pointer to a Shape object but the actual object
+it points to is a Circle or Rectanlge, then "virtual" enables the compiler to call the overidden Circle or Rectangle versions of containsPoint or getArea. Without "virtual" the compiler would 
+always call the base version of these functions.
+
+In this case, if the base versions of these functions were called, the code would actually not compile since these functions have a " = 0" attached to them. This " = 0" denotes a pure virtual 
+function. Pure virtual functions MUST be overidden in derived classes, otherwise there will be a compiler error. Pure virtual functions are part of abstract base classes, which cannot be 
+compiled on their own but instead serve as somewhat of a modular starting point for a derived class.
+
+***********************************************************************************************************************************************************************************************
+
+4. In Circle.cpp the three argument Circle constructor is defined like this:
+
+Circle:: Circle(int x, int y, int radius) : Shape(x, y) {
+    this->radius = radius;
+}
+What is the purpose of the “: Shape(x, y)” (shown in bold in the code above). What happens if you remove it?
+
+Answer #4:
+The purpose of the bolded code in this question is to instruct the compiler to also call the base class's constructor (and passing x and y as parameters in the base class's constructor) prior 
+to executing the derived class's constructor. Since the derived class's constructer also passes x and y as parameters, calling the base class's constructor with the code in bold assigns values
+to x and y to be passed through the derived constructor. Without the base class constructor in this code, the default base constructer will most likely be called by default, setting default
+values for x and y instead of the explictly passed values of x and y in ": Shape(x, y)".
+
+***********************************************************************************************************************************************************************************************
+
+5. List an example of polymorphism that you can find in the code base.  In other words, list a statement where the datatype of a reference or pointer is not an exact match with the datatype 
+of the object that it refers to.  
+
+Answer #5:
+From lines 14 and 102 of "GridWriter.cpp"-
+
+line 4:    shapes = new Shape*[capacity];
+lines 102: if (shapes[i]->containsPoint(x, y))
+
+This is an example of polymorphism in this set of files because shapes is defined as an array of pointers to the base class Shape on line 14. However, when containsPoint(x,y) is actually 
+called on line 102, the actual SPECIFIC function that is executed depends on if shapes is pointing towards a Shape, Circle, or Rectangle object (the latter two of which are Shape-derived
+objects). The program is able to dynamically determine which object-function to use through the utilization of virtual functions in the base class's member function definitions (see Shape.h),
+which allows for dynamic binding at runtime.

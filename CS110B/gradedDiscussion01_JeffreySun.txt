@@ -1,0 +1,26 @@
+// 01 - Graded Discussion Question 2 - C++ input/output and decisions
+// This program should do the following: 
+// (1) Output a statement to ask the user to input the numbers of innings today's pitcher pitched.  Store the user's response in a variable numInnings of type int
+// (2) Output a statement to ask the user to input the numbers of runs today's pitcher gave up.  Store the user's response in another variable numRuns of type int
+// (3) Calculate the pitcher's ERA using the following formula: ERA = numRuns * 9 / numInnings
+// (4) Output the ERA to the screen
+// Jeffrey Sun, CS 110B
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int numInnings;
+    cout << "Numbers of innings today's pitcher pitched: " ;
+    cin >> numInnings;
+
+    int numRuns;
+    cout << "Numbers of runs today's pitcher gave up: ";
+    cin >> numRuns;
+
+    double ERA = numRuns * 9 / numInnings;
+    cout << "The pitcher's ERA is: " << ERA;
+
+    return 0;
+}

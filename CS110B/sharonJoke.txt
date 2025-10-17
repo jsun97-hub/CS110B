@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+	char answer;
+	
+	do
+	{
+		cout << "Are you stinky? (y/n)" << endl;
+		cin >> answer;
+	} while (answer != 'y');
+
+	cout << "I knew it!" << endl;
+}

@@ -1,0 +1,37 @@
+// 05 - Graded Discussion Question 5 - Credit Card Fraud
+// This program should do the following: 
+// (1) Read in a list of 20 credit card numbers from a file into an array (use wget https://fog.ccsf.edu/~mluttrel/cs110b/cards.txt)
+// (2) Ask the user for a credit card number they would like to use
+// (3) Search the array of credit card numbers to see if the credit card number is in the list using linear search
+// CS 110B, Jeffrey Sun
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+const int creditCards(string filename)
+{
+	int fileLength = 20; // define file length (not sure how to not hard code this value)
+	long int cardArray[fileLength]; // create empty array to store card numbers
+
+	ifstream inFile; // create file stream
+	inFile.open("filename"); // open file
+
+	if (!= filename) // check for file opening error
+	{
+		...add code for breaking out
+	}
+
+	for (int i = 0; i < fileLength; i++) // loop to read values from file and store them in array
+	{
+		.. add code
+	}
+	
+	return cardArray;
+}
+	
+
+int main()
+{
+
+}

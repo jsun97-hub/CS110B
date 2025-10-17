@@ -1,0 +1,80 @@
+Section 1.5 notes
+
+if a and b are integers, then a+b and a*b are integers (closure property)
+
+a|b and a|c then a|(b+c)
+
+if b=k1a and c=k2a and b+c=k3a
+
+thus k1a+k2a=k3a
+
+thus k1+k2=k3
+
+since k1+k2 are integers, then k3 is also an integer
+
+therefore (b+c)/a=k3 -- if (b+c)/a = an integer k3, then b+c is divisible by a (definition 1.10)
+
+Example 1.21 Suppose x and y are positive real numbers such that the geometric mean sqrt(xy)
+is different from the arithmetic mean (x+y)/2. Then x ≠ y.
+
+*we want to proof by contraposition* so:
+
+suppose x=y, then prove that x and y are positive real numbers such that the geometric mean sqrt(xy) is the same as the arithmetic mean of (x+y)/2?
+
+
+sqrt(xy) = sqrt(x*x) since x=y
+
+thus sqrt(x^2) = x = sqrt(xy)
+
+and
+
+(x+y)/2 = 2x/2 = x
+
+thus sqrt(xy) = (x+y)/2 if x=y 
+
+therefore if x=y the geometric mean is the same as the arithmetic mean
+
+and by contraposition if x!=y then the geometric mean is not the same as the geometric mean?
+
+NOTE that in the problem statement P(x) -> Q(x) where x=y is Q(x)!!! Even though it leads the sentence. Note the word suppose, which implies the x=y is Q(x)
+
+Example 1.22 If two lines are cut by a transversal such that a pair of interior angles are
+supplementary, then the lines are parallel.
+
+want to prove my contraposition so:
+
+if two lines are not parallel, then the pair of interior angles when the lines are cut by a transversal are not supplementary
+
+(cant include picture here)
+
+visualize two non parallel lines, that is, they intersect, that are cut by a transversal. This creates a triangle.
+
+Let each of the 3 angles of this triangle be a,b,c where a and b are the interior angles created by the transversal of the two non-parallel lines.
+
+Since a+b+c=180 for a triangle, 
+
+then a+b = 180 - c
+
+Since c cannot be <=0, a+b must be <= 179. And since the definition of supplementary angles are two angles that add to 180, a and be cannot be supplementary.
+
+Section 1.5.3 - proof by contradiction
+
+if P(x) -> Q(x) is hard to prove, we can try to prove by contraposition where ~Q(x) -> ~P(x)
+
+We can also use contradiction to show that if ~P(x) -> ~Q(x) is false, then P(x) -> Q(x). Remember, a contradiction is a statement that is ALWAYS false
+
+In practice, in a proof, that could look like a conclusion that is nonsensical (e.g. 1=2)
+
+Example 1.24 Prove the sqrt(2) is irrational. An rational is defined as a number that can written as a/b where a and b are integers and b!=0.
+
+Prove by contradiction. So: suppose sqrt(2) is rational
+
+Thus sqrt(2) = a/b
+
+a^2/b^2 = 2
+
+a^2 = 2b^2
+
+therefore a^2 =2k and a^2 is even and by lemma a is even
+
+

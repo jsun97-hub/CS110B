@@ -1,0 +1,120 @@
+In section 1.5, do problems 2, 4, 7-10, 21, 22, 25.
+
+2.Give a direct proof:
+Let a, b, and c be integers. If a | b and a | c, then a | (b · c).
+If a divides b and a divides c, then a divides b multiplied by c.
+Remember that you must use the definition of | in your proof.
+
+Solution:
+
+An integer x divides an integer y if there is some integer k such that y=kx
+
+Thus from the problem statement:
+
+b=k1a and c=k2a
+
+if a|(b*c) then also b*c=k3a
+
+Thus combining all of these equations we get:
+
+k1a*k2a=k3a ⇒ k1k2a=k3 ⇒ b*c = k3a
+
+Since 3 integers k1,k2, and a  multiplied together will also yield an integer k3, then a divides b*c
+
+4. Give a direct proof.
+Let a, b, and c be integers. If a | b and b | c, then a | c.
+
+Definitions:
+Let a|b if there exists an integer k1 such that b = k1a
+Let b|c if there exists an integer k2 such that c = k2b
+
+Proof:
+For a|c, c=k3a. Thus from this expression and the definitions we have:
+
+b=k1a ⇒ c/k2=k1a ⇒ c=k1k2a ⇒ k3a=k1k2a ⇒ k3=k1k2 and c=k3a
+
+Thus a = k1k2c. And since the product of two integers k1k2 = k3, an integer, a|c is true.
+
+7. Prove the following statement by contraposition.
+Let x be an integer. If x^2 + x + 1 is even, then x is odd.
+Make sure that your proof makes appropriate use of Definitions 1.5 and 1.6.
+
+Definitions:
+For some integer x, x is odd if there is some other integer k such that x=2k1+1
+For some integer y, y is even if there is some other integer k such that y=2k2
+
+Proof by contraposition:
+Let x be an integer. If x is not odd, then x^2+x+1 is not even.
+
+If x is not odd, it is even and therefore x=2k2.
+
+Then, if x^2 +x+1 is not even, it is odd and x^2+x+1=2k1+1
+
+Combining these equations we get:
+
+4k2^2+2k2+1=2k1+1. Simplify ⇒ 2k2^2+k2=k1
+
+Thus x^2+x+1 = 2(2k^2+k2)+1. Since k1 is the product of multiplication and addition of integers, k1 is also an integer. Thus x^2+x+1 is odd if x is even.
+
+Therefore by contraposition, if x^2+x+1 is even, then x is odd. 
+
+
+8.Prove that the sum of two even integers is even.
+
+Let an integer n be defined as even if there is another integer k such that n=2k
+
+For the sum of two even integers to be even, then:
+
+n1 + n2 = 2k1 + 2k2 = 2(k1+k2) = 2k3 where k3 = k1+k2.
+
+Since adding two integers k1 and k2 would result in another integer k3, and n1 + n2 = 2k3, then n1+n2 is even.
+
+9. A number n1 is even if there is some other integer k1 where n1=2k1
+   A nubmer n2 is odd if there is some other integer k2 where n2=2k2+1
+
+The sum of an even and odd integer can be expressed as:
+
+n1+n2 = 2k1 +2k2+1 = 2(k1+k2)+1 = 2k3+1 where k3 =k1+k2. Since additino of integers k1 and k2 will also result in another integer k3 and the n1+n2 = 2k3+1, adding an even and and odd number will always result in an odd number
+
+10. see defintions frmo 8 and 9
+
+n1+n2 = 2k1 +1 + 2k2 +1= 2(k1+k2+1) = 2k3 where k3=k1+k2+1 --> which is an integer.
+
+Therefore, n1+n2 where both are odd numbers = 2k3 which proves that adding to odd numbers always results in an even
+
+21.Consider the following definition.
+Definition. An integer n is frumpable if n2 + 2n is odd.
+Prove: All frumpable numbers are odd.
+
+See 8-10 for definition of odd.
+
+for n to be frumpable n2+2n is odd, thus n2+2n=2k+1
+
+To prove all frumpanle numbers are odd, then n=2k0+1. Thus:
+
+(2k0+1)2+2(2k0+1)=2k+1
+==> 4k02+4k0+1 +4k0+2 = 2k+1
+==> 4k02+8k0+3 = (4k02 + 8k0 + 2) +1 = 2k+1 where k = 4k02+8k0+2 which is an integer since the product of adding and multiplying integers is another integer
+
+22.
+Defintions:
+Let bings present points, let hits represent lines passing through points, and let baddas represent lines.
+
+Then, if q and r are distinct bings (or points) both of which are hit (passed through) by baddas (lines) x and y, then x=y.
+
+If we assume x!=y, then in order for both x and y to hit both q and r, they would need to be the same line. Since this is a contradiction, we prove the statement that x=y in thi system of baddas and bings
+
+25.
+1. For every pair of points x and y, there is a unique line such that x is on l and y is on l
+	For all pairs of points there exists a single line l that passes through two points
+2. For every pair of lines l and m, there is a point x on both l and m.
+	For all pairs of lines there exists a single point that exists at the intersection of the lines
+3. There are (at least) four distinct points, no three of which are on the same line.
+	At least 4 distinct points where no more than 2 is allowed to exist on the same line
+Prove the following statements in projective geometry.
+(a) There are no parallel lines.
+(b) For every pair of lines l and m, there is exactly one point x on both l and m.
+(c) There are (at least) four distinct lines such that no point is on three of them.
+
+ 
+

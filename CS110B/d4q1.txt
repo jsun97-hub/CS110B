@@ -1,0 +1,62 @@
+// 04 - Graded Discussion Question 4 - The taqueria
+// This program should do the following: 
+// (1) Prompt the user for the number of burritos sold of each type (carnitas, beef, shrimp, vegetarian)
+// then print out the a report listing total number of burritos sold and the type of burrito that sold that most.
+// (2) Use two parallel 4-element arrays; one array of type string to store burrito types and one array of type int 
+// to store the number of burritos sold per type.
+// Note: this code has no error handling (e.g. if there is a tie between types of burritos sold, it will not make that distinction.)
+// CS 110B, Jeffrey Sun
+
+#include <iostream>
+using namespace std;
+
+
+int main()
+{
+	// declare string type array for burrito names/types
+	const int NUM_TYPES = 4;
+	string burritoType[NUM_TYPES] = {"carnitas", "beef", "shrimp", "veggie"};
+
+	// declare empty int type array for quantities of burritos sold
+	int numSold[NUM_TYPES];
+
+	// initialize total for summing burrito count, highest for determining the most of a single type of burrito sold,
+	// and highestSold for determining the type of burrito that was most sold
+
+	int total = 0;
+	int highest = 0;
+	string highestSold;	
+
+	// loop for accessing arrays and adding values to empty int array
+	for (int count = 0; count < NUM_TYPES; count++)
+	{
+		cout << "Enter number of " << burritoType[count] << " sold: "
+		cin >> numSold[count];
+
+		// accumulator to determine total amount of burritos sold
+		total += numSold[count];
+		
+		// control structure for determining highest array element
+		if (numSold[count] > highest)
+		{
+			highest = numSold[count];
+			highestSold = burritoType[count];
+		}
+	}
+
+	cout << "You sold " << total << " burritos today. The most sold was " << highestSold << "." << endl;
+
+	return 0;
+}
+
+/*
+
+[jsun97@hills ~]$ ./a.out
+Enter number of carnitas sold: 1
+Enter number of beef sold: 2
+Enter number of shrimp sold: 3
+Enter number of veggie sold: 4
+You sold 10 burritos today. The most sold was veggie.
+[jsun97@hills ~]$
+
+*/

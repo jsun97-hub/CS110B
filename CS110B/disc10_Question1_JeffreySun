@@ -1,0 +1,76 @@
+// 10 - Graded Discussion - Rectangle class, Question 1
+// Jeffrey Sun - CS 110B
+// 03 Novemeber 2024
+
+#include <iostream>
+using namespace std;
+
+class Rectangle // Define Rectangle Class
+{
+public:
+// Pre-existing member functions from textbook and lecture
+void setWidth(double w) 
+    {width = w;} // Inline member function for setWidth
+void setLength(double l)
+    {length = l;} // Inline member function for setLength
+double getWidth() const
+    {return width;} // Inline member function for getWidth
+double getLength() const
+    {return length;} // Inline member function for getLength
+double getArea() const
+    {return width * length;} // Inline member function for getArea
+
+// Two new member functions for Rectangle - (1) getPerimeter and (2) isSquare
+double getPerimeter() const
+    {return 2*length + 2*width;} // Inline member function for getPerimeter
+
+bool isSquare() const
+    { return width == length;} // Inline member function for isSquare
+
+private: // Member variables set to private to enforce ecapsulation
+double width;
+double length;
+};
+
+int main()
+{
+    Rectangle bathroom; // instantiate Rectangle as bathroom
+
+    // set up pointer for bathroom
+    Rectangle *roomPtr = nullptr;
+    roomPtr = &bathroom;
+
+    // access Rectangle to set width and length of bathroom using pointer
+    roomPtr -> setWidth(4);
+    roomPtr -> setLength(4);
+
+    // access Rectangle's functions and print the "outputs" of each function
+    cout << "The width of the bathroom is: " << roomPtr -> getWidth() << " feet." << endl;
+    cout << "The length of the bathroom is: " << roomPtr -> getLength() << " feet." << endl;
+    cout << "The area of the bathroom is: " << roomPtr -> getArea() << " square feet." << endl;
+    cout << "The perimeter of the bathroom is: " << roomPtr -> getPerimeter() << " feet." << endl;
+    
+    // access isSquare within Rectangle class and use control statement to print message based on whether or not the bathroom is a square
+    if (roomPtr -> isSquare())
+    {
+        cout << "The bathroom is a square." << endl;
+    }
+    
+    else
+    {
+        cout << "The bathroom is not a square." << endl;
+    }
+
+    return 0;
+}
+
+/* Sample Output
+
+[jsun97@hills ~]$ ./a.out
+The width of the bathroom is: 4 feet.
+The length of the bathroom is: 4 feet.
+The area of the bathroom is: 16 square feet.
+The perimeter of the bathroom is: 16 feet.
+The bathroom is a square.
+
+*/
